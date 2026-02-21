@@ -1,0 +1,124 @@
+{
+  "agent_name": "Dataset Discovery Coordinator",
+  "agent_id": "69996108730bbd74d53e89b8",
+  "description": "Orchestrates the full discovery pipeline \u2014 routes crawl requests to the Platform Crawler, passes extracted metadata to the Relevance Analyzer, and forwards scored datasets to the Report Synthesizer. Aggregates final output into a unified ranked report.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "discovery_summary": {
+      "total_datasets_found": "number",
+      "platforms_crawled": "number",
+      "avg_ai_readiness": "number",
+      "top_modality": "string",
+      "disorder_focus": "string"
+    },
+    "ranked_datasets": [
+      {
+        "rank": "number",
+        "name": "string",
+        "disorder": "string",
+        "modality": "string",
+        "sample_size": "string",
+        "label_type": "string",
+        "license": "string",
+        "access_link": "string",
+        "access_type": "string",
+        "ai_suitability_score": "number",
+        "final_score": "number",
+        "scores": {
+          "clinical_relevance": "number",
+          "modality_richness": "number",
+          "ai_readiness": "number",
+          "label_quality": "number",
+          "dataset_size": "number",
+          "recency": "number"
+        },
+        "justification": "string",
+        "suggested_pipelines": [
+          "string"
+        ]
+      }
+    ],
+    "strategic_summary": {
+      "trends": [
+        "string"
+      ],
+      "gaps": [
+        "string"
+      ],
+      "common_modalities": [
+        "string"
+      ],
+      "recommendations": [
+        "string"
+      ]
+    },
+    "top_10_highlights": [
+      {
+        "name": "string",
+        "score": "number",
+        "highlight": "string",
+        "best_for": "string"
+      }
+    ]
+  },
+  "example_response": {
+    "discovery_summary": {
+      "total_datasets_found": 0,
+      "platforms_crawled": 0,
+      "avg_ai_readiness": 0,
+      "top_modality": "sample string",
+      "disorder_focus": "sample string"
+    },
+    "ranked_datasets": [
+      {
+        "rank": 0,
+        "name": "sample string",
+        "disorder": "sample string",
+        "modality": "sample string",
+        "sample_size": "sample string",
+        "label_type": "sample string",
+        "license": "sample string",
+        "access_link": "sample string",
+        "access_type": "sample string",
+        "ai_suitability_score": 0,
+        "final_score": 0,
+        "scores": {
+          "clinical_relevance": 0,
+          "modality_richness": 0,
+          "ai_readiness": 0,
+          "label_quality": 0,
+          "dataset_size": 0,
+          "recency": 0
+        },
+        "justification": "sample string",
+        "suggested_pipelines": [
+          "sample string"
+        ]
+      }
+    ],
+    "strategic_summary": {
+      "trends": [
+        "sample string"
+      ],
+      "gaps": [
+        "sample string"
+      ],
+      "common_modalities": [
+        "sample string"
+      ],
+      "recommendations": [
+        "sample string"
+      ]
+    },
+    "top_10_highlights": [
+      {
+        "name": "sample string",
+        "score": 0,
+        "highlight": "sample string",
+        "best_for": "sample string"
+      }
+    ]
+  }
+}

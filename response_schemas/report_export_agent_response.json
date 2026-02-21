@@ -1,0 +1,42 @@
+{
+  "agent_name": "Report Export Agent",
+  "agent_id": "6999610833bee1a8dbeac320",
+  "description": "Takes the reviewed report and generates downloadable structured JSON and formatted markdown files. Handles formatting, metadata packaging, and file generation for developer consumption.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "export_status": "string",
+    "formats_generated": [
+      "string"
+    ],
+    "json_content": "string",
+    "markdown_content": "string",
+    "export_metadata": {
+      "total_datasets": "number",
+      "generated_at": "string",
+      "disorder_focus": "string"
+    }
+  },
+  "example_response": {
+    "export_status": "sample string",
+    "formats_generated": [
+      "sample string"
+    ],
+    "json_content": "sample string",
+    "markdown_content": "sample string",
+    "export_metadata": {
+      "total_datasets": 0,
+      "generated_at": "sample string",
+      "disorder_focus": "sample string"
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

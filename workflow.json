@@ -1,0 +1,121 @@
+{
+  "workflow": {
+    "name": "NeuroDataset Intelligence Agent Platform",
+    "description": "A hybrid manager-subagent and independent agent platform for discovering, analyzing, scoring, and exporting neuro-AI research datasets focused on ASD and Schizophrenia.",
+    "pattern": "manager-subagent + independent",
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Discovery Parameters",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Dataset Discovery Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69996108730bbd74d53e89b8"
+      },
+      {
+        "id": "crawler_agent",
+        "type": "Agent",
+        "label": "Platform Crawler Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699960c12361782dde9da2c2"
+      },
+      {
+        "id": "analyzer_agent",
+        "type": "Agent",
+        "label": "Relevance Analyzer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699960e272a2e3b0eaab9746"
+      },
+      {
+        "id": "synthesizer_agent",
+        "type": "Agent",
+        "label": "Report Synthesizer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699960c2a63b170a3b8170ca"
+      },
+      {
+        "id": "export_agent",
+        "type": "Agent",
+        "label": "Report Export Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6999610833bee1a8dbeac320"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Discovery Report",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "crawler_agent" },
+      { "source": "manager_agent", "target": "analyzer_agent" },
+      { "source": "manager_agent", "target": "synthesizer_agent" },
+      { "source": "manager_agent", "target": "export_agent" },
+      { "source": "export_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "name": "Dataset Discovery Coordinator",
+      "agent_id": "69996108730bbd74d53e89b8",
+      "role": "manager",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": false,
+      "managed_agents": [
+        "699960c12361782dde9da2c2",
+        "699960e272a2e3b0eaab9746",
+        "699960c2a63b170a3b8170ca"
+      ]
+    },
+    {
+      "name": "Platform Crawler Agent",
+      "agent_id": "699960c12361782dde9da2c2",
+      "role": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.1,
+      "top_p": 1,
+      "file_output": false
+    },
+    {
+      "name": "Relevance Analyzer Agent",
+      "agent_id": "699960e272a2e3b0eaab9746",
+      "role": "sub-agent",
+      "provider": "Anthropic",
+      "model": "claude-3-5-sonnet-latest",
+      "temperature": 0.3,
+      "top_p": 1,
+      "file_output": false
+    },
+    {
+      "name": "Report Synthesizer Agent",
+      "agent_id": "699960c2a63b170a3b8170ca",
+      "role": "sub-agent",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "file_output": false
+    },
+    {
+      "name": "Report Export Agent",
+      "agent_id": "6999610833bee1a8dbeac320",
+      "role": "independent",
+      "provider": "OpenAI",
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "top_p": 1,
+      "file_output": true
+    }
+  ]
+}
